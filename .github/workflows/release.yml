@@ -42,8 +42,8 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.tag == ''
         uses: actions/upload-artifact@v4
         with:
-          name: PortableOpsPPSSPP
-          path: dist/PortableOpsPPSSPP.zip
+          name: PortableOpsPatch
+          path: dist/PortableOpsPatch.zip
           if-no-files-found: error
 
       - name: Attach zip to GitHub Release
@@ -52,6 +52,6 @@ jobs:
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
           target_commitish: ${{ github.sha }}
-          files: dist/PortableOpsPPSSPP.zip
+          files: dist/PortableOpsPatch.zip
           fail_on_unmatched_files: true
           generate_release_notes: true

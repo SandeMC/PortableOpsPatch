@@ -25,15 +25,15 @@ fi
 make -C "$root/plugin" clean >/dev/null
 make -C "$root/plugin" >/dev/null
 
-dist="$root/dist/PortableOpsPPSSPP"
+dist="$root/dist/PortableOpsPatch"
 rm -rf "$dist"
-mkdir -p "$dist/PSP/PLUGINS/PortableOpsPPSSPP" "$dist/PSP/Cheats"
-cp "$root/plugin/portable_ops_ppsspp.prx" "$root/plugin/plugin.ini" "$root/plugin/config.ini" \
-   "$dist/PSP/PLUGINS/PortableOpsPPSSPP/"
+mkdir -p "$dist/PSP/PLUGINS/PortableOpsPatch" "$dist/PSP/Cheats"
+cp "$root/plugin/portable_ops_patch.prx" "$root/plugin/plugin.ini" "$root/plugin/config.ini" \
+   "$dist/PSP/PLUGINS/PortableOpsPatch/"
 cp "$root"/cheats/*.ini "$dist/PSP/Cheats/"
 cp "$root/README.md" "$root/CHANGELOG.md" "$root/THIRD_PARTY_NOTICES.md" "$root/LICENSE" "$dist/"
 
-(cd "$dist" && rm -f "$root/dist/PortableOpsPPSSPP.zip" && zip -qr "$root/dist/PortableOpsPPSSPP.zip" .)
-echo "wrote $root/dist/PortableOpsPPSSPP.zip"
+(cd "$dist" && rm -f "$root/dist/PortableOpsPatch.zip" && zip -qr "$root/dist/PortableOpsPatch.zip" .)
+echo "wrote $root/dist/PortableOpsPatch.zip"
 
 find "$dist" -type f -printf '%P\n' | sort

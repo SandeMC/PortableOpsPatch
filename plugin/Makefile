@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-TARGET = portable_ops_ppsspp
+TARGET = portable_ops_patch
 OBJS = main.o exports.o
 
 CFLAGS = -O2 -G0 -Wall -fshort-wchar -fno-pic -mno-check-zero-division

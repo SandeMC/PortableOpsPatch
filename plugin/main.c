@@ -9,7 +9,7 @@
 
   The region is read from disc0:/PSP_GAME/PARAM.SFO and the engine addresses
   are chosen at runtime. Mod options are read from
-  ms0:/PSP/PLUGINS/PortableOpsPPSSPP/config.ini.
+  ms0:/PSP/PLUGINS/PortableOpsPatch/config.ini.
 
   Right-stick camera based on Remastered Controls by TheFloW (GPLv3) and its
   PPSSPP port by Kethen (GPLv3). Quick equip and startup skip are ports of
@@ -27,7 +27,7 @@
 
 #include <string.h>
 
-PSP_MODULE_INFO("PortableOpsPPSSPP", 0x1007, 1, 0);
+PSP_MODULE_INFO("PortableOpsPatch", 0x1007, 1, 0);
 
 #define MAKE_JUMP(a, f) _sw(0x08000000 | (((u32)(f) & 0x0FFFFFFC) >> 2), a)
 
@@ -90,7 +90,7 @@ static int key_is(const char *text, int length, const char *key) {
 }
 
 static void load_options(void) {
-    int fd = sceIoOpen("ms0:/PSP/PLUGINS/PortableOpsPPSSPP/config.ini", PSP_O_RDONLY, 0);
+    int fd = sceIoOpen("ms0:/PSP/PLUGINS/PortableOpsPatch/config.ini", PSP_O_RDONLY, 0);
     if (fd >= 0) {
         static char buffer[1024];
         const int length = sceIoRead(fd, buffer, sizeof(buffer));
@@ -143,7 +143,7 @@ static void load_options(void) {
             }
         }
     }
-    sceKernelPrintf("PortableOpsPPSSPP: config camera=%d stalk=%d quick_equip=%d skip_logos=%d skip_movie=%d\n",
+    sceKernelPrintf("PortableOpsPatch: config camera=%d stalk=%d quick_equip=%d skip_logos=%d skip_movie=%d\n",
                     options.right_stick_camera, options.analog_stalking, options.quick_equip, options.skip_logos,
                     options.skip_opening_movie);
 }
@@ -237,7 +237,7 @@ static void configure_region(Region r) {
     }
     region = r;
     address_ready = 1;
-    sceKernelPrintf("PortableOpsPPSSPP: %s region\n", region_name(r));
+    sceKernelPrintf("PortableOpsPatch: %s region\n", region_name(r));
 }
 
 /* ---------------------------------------------------------------------- */
@@ -332,7 +332,7 @@ static void installControls(u32 text_addr, u32 text_size) {
 
     sceKernelDcacheWritebackAll();
     sceKernelIcacheClearAll();
-    sceKernelPrintf("PortableOpsPPSSPP: controls camera=%d input=%d\n", camera_found, input_found);
+    sceKernelPrintf("PortableOpsPatch: controls camera=%d input=%d\n", camera_found, input_found);
 }
 
 /* ---------------------------------------------------------------------- */
@@ -465,7 +465,7 @@ static int installPadUpdate(void) {
     sceKernelDcacheWritebackAll();
     sceKernelIcacheClearAll();
     pad_update_installed = 1;
-    sceKernelPrintf("PortableOpsPPSSPP: patched pad update at %08x\n", (unsigned int)at.pad_update);
+    sceKernelPrintf("PortableOpsPatch: patched pad update at %08x\n", (unsigned int)at.pad_update);
     return 1;
 }
 
@@ -491,7 +491,7 @@ static void callProcedurePatched(u32 a0, u32 a1, u32 a2, u32 a3) {
                 game_sw(word, 1u);
                 if (!movie_skipped) {
                     movie_skipped = 1;
-                    sceKernelPrintf("PortableOpsPPSSPP: skipping opening movie\n");
+                    sceKernelPrintf("PortableOpsPatch: skipping opening movie\n");
                 }
             }
         }
@@ -504,7 +504,7 @@ static u32 logoUpdatePatched(u32 actor) {
         game_sw(actor + 0x58u, logo_base + at.logo_done);
         if (!logos_skipped) {
             logos_skipped = 1;
-            sceKernelPrintf("PortableOpsPPSSPP: skipping logo screens\n");
+            sceKernelPrintf("PortableOpsPatch: skipping logo screens\n");
         }
     }
     return logo_update_original(actor);
@@ -518,7 +518,7 @@ static int installCallProcedure(void) {
     sceKernelDcacheWritebackAll();
     sceKernelIcacheClearAll();
     call_procedure_installed = 1;
-    sceKernelPrintf("PortableOpsPPSSPP: patched call_procedure at %08x\n", (unsigned int)at.call_procedure);
+    sceKernelPrintf("PortableOpsPatch: patched call_procedure at %08x\n", (unsigned int)at.call_procedure);
     return 1;
 }
 
@@ -528,7 +528,7 @@ static int installLogo(u32 address) {
     HIJACK_FUNCTION(address, logoUpdatePatched, logo_update_original);
     sceKernelDcacheWritebackAll();
     sceKernelIcacheClearAll();
-    sceKernelPrintf("PortableOpsPPSSPP: hooked logo update at %08x (base %08x)\n", (unsigned int)address,
+    sceKernelPrintf("PortableOpsPatch: hooked logo update at %08x (base %08x)\n", (unsigned int)address,
                     (unsigned int)logo_base);
     return 1;
 }
