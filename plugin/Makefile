@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 TARGET = portable_ops_ppsspp
 OBJS = main.o exports.o
 

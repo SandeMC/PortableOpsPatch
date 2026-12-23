@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to create or update (for example v1.0.0). Leave empty to only produce the workflow artifact.'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install PSPDEV
+        run: |
+          curl -L --fail --retry 3 \
+            -o /tmp/pspdev.tar.gz \
+            https://github.com/pspdev/pspdev/releases/latest/download/pspdev-ubuntu-latest-x86_64.tar.gz
+          sudo tar -xzf /tmp/pspdev.tar.gz -C /opt
+          echo "/opt/pspdev/bin" >> "$GITHUB_PATH"
+
+      - name: Ensure zip is available
+        run: |
+          if ! command -v zip >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends zip
+          fi
+
+      - name: Build plugin and package
+        run: ./build.sh
+
+      - name: Upload release zip artifact
+        if: github.event_name == 'workflow_dispatch' && inputs.tag == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: PortableOpsPPSSPP
+          path: dist/PortableOpsPPSSPP.zip
+          if-no-files-found: error
+
+      - name: Attach zip to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.tag != '')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          files: dist/PortableOpsPPSSPP.zip
+          fail_on_unmatched_files: true
+          generate_release_notes: true
