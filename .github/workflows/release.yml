@@ -43,7 +43,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: PortableOpsPatch
-          path: dist/PortableOpsPatch.zip
+          path: dist/PortableOpsPatch/
           if-no-files-found: error
 
       - name: Attach zip to GitHub Release

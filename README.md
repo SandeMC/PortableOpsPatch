@@ -33,10 +33,6 @@ Only ULUS10202, ULES00645 and ULJM05193 are compatible. The FPS cheat files are 
      Cheats/
        ULUS10202.ini   ULES00645.ini   ULJM05193.ini
        ULUS10290.ini   ULES01003.ini   ULJM05261.ini
-   README.md
-   CHANGELOG.md
-   THIRD_PARTY_NOTICES.md
-   LICENSE
    ```
 
 3. In PPSSPP, open **Settings -> System** and enable **Enable plugins**. Enable **Enable cheats** as well if you want the FPS cheat files.
